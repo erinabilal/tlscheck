@@ -21,5 +21,5 @@ E   ModuleNotFoundError: No module named 'checker.fetch'
 =========================== short test summary info ============================
 ERROR tests/test_checker.py
 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-=============================== 1 error in 0.12s ===============================
+=============================== 1 error in 0.10s ===============================
 ```
