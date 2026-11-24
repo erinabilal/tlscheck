@@ -1,0 +1,28 @@
+{
+  "host": "example.com",
+  "port": 443,
+  "checked_at": "2026-11-24T18:00:00+00:00",
+  "reachable": true,
+  "status": "healthy | warning | critical | error",
+  "issues": ["expired", "expiring_7", "expiring_14", "expiring_30", "self_signed", "hostname_mismatch", "untrusted_root", "weak_tls", "no_tls13", "weak_cipher", "weak_key", "weak_signature"],
+  "recommendations": ["plain English advice, one per issue"],
+  "certificate": {
+    "subject": "example.com",
+    "issuer": "R11",
+    "not_before": "2026-10-01T00:00:00+00:00",
+    "not_after": "2027-01-01T00:00:00+00:00",
+    "days_remaining": 38,
+    "sans": ["example.com", "www.example.com"],
+    "key_type": "RSA",
+    "key_size": 2048,
+    "signature_algorithm": "sha256WithRSAEncryption"
+  },
+  "tls": {
+    "negotiated_version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "cipher_bits": 256,
+    "supported_versions": {"TLSv1.0": false, "TLSv1.1": false, "TLSv1.2": true, "TLSv1.3": true}
+  },
+  "verification": {"valid": true, "reason": "none | expired | self_signed | hostname_mismatch | untrusted_root | error"},
+  "error": null
+}
