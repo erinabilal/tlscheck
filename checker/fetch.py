@@ -16,8 +16,11 @@ def fetch_cert(host, port=443, timeout=5):
     try:
         # allow old servers (TLS 1.0/1.1) so we can still inspect them
         ctx.minimum_version = ssl.TLSVersion.TLSv1
-        ctx.set_ciphers("DEFAULT:@SECLEVEL=0")
     except (ValueError, ssl.SSLError):
+        pass
+    try:
+        ctx.set_ciphers("DEFAULT:@SECLEVEL=0")  # not supported on LibreSSL, ignore
+    except ssl.SSLError:
         pass
 
     with socket.create_connection((host, port), timeout=timeout) as sock:

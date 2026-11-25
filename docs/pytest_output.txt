@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/maidahtariq/tlscheck/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/maidahtariq/Downloads/tlscheck
+plugins: anyio-4.12.1
+collecting ... collected 24 items
+
+tests/test_api.py::test_add_and_list PASSED                              [  4%]
+tests/test_api.py::test_host_is_cleaned PASSED                           [  8%]
+tests/test_api.py::test_duplicate_is_409 PASSED                          [ 12%]
+tests/test_api.py::test_bad_input_is_422 PASSED                          [ 16%]
+tests/test_api.py::test_check_now_and_history PASSED                     [ 20%]
+tests/test_api.py::test_alert_created_once_when_threshold_crossed PASSED [ 25%]
+tests/test_api.py::test_delete PASSED                                    [ 29%]
+tests/test_api.py::test_unknown_service_404 PASSED                       [ 33%]
+tests/test_api.py::test_frontend_served_and_api_wins PASSED              [ 37%]
+tests/test_checker.py::test_badssl[expired.badssl.com-443-expired] PASSED [ 41%]
+tests/test_checker.py::test_badssl[self-signed.badssl.com-443-self_signed] PASSED [ 45%]
+tests/test_checker.py::test_badssl[wrong.host.badssl.com-443-hostname_mismatch] PASSED [ 50%]
+tests/test_checker.py::test_badssl[untrusted-root.badssl.com-443-untrusted_root] PASSED [ 54%]
+tests/test_checker.py::test_badssl[tls-v1-0.badssl.com-1010-weak_tls] PASSED [ 58%]
+tests/test_checker.py::test_badssl[tls-v1-1.badssl.com-1011-weak_tls] PASSED [ 62%]
+tests/test_checker.py::test_badssl[rc4.badssl.com-443-weak_cipher] FAILED [ 66%]
+tests/test_checker.py::test_healthy PASSED                               [ 70%]
+tests/test_checker.py::test_unreachable_never_raises PASSED              [ 75%]
+tests/test_rules.py::test_healthy PASSED                                 [ 79%]
+tests/test_rules.py::test_expired PASSED                                 [ 83%]
+tests/test_rules.py::test_expiring_thresholds PASSED                     [ 87%]
+tests/test_rules.py::test_self_signed PASSED                             [ 91%]
+tests/test_rules.py::test_weak_tls_and_cipher PASSED                     [ 95%]
+tests/test_rules.py::test_untestable_tls13_is_not_an_issue PASSED        [100%]
+
+=================================== FAILURES ===================================
+_________________ test_badssl[rc4.badssl.com-443-weak_cipher] __________________
+
+host = 'rc4.badssl.com', port = 443, code = 'weak_cipher'
+
+    @pytest.mark.parametrize("host,port,code", CASES)
+    def test_badssl(host, port, code):
+        r = check_service(host, port)
+>       assert r["reachable"], r["error"]
+E       AssertionError: SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1129)
+E       assert False
+
+tests/test_checker.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_checker.py::test_badssl[rc4.badssl.com-443-weak_cipher] - A...
+======================== 1 failed, 23 passed in 28.26s =========================

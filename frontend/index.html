@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TLSCHECK Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>TLSCHECK: TLS certificate monitor</h1></header>
+  <main>
+    <div id="alert-banner"></div>
+
+    <section class="cards" id="summary"></section>
+
+    <form id="add-form">
+      <input id="host" placeholder="example.com" required>
+      <input id="port" type="number" value="443" min="1" max="65535" style="width:90px">
+      <button type="submit" id="add-btn">Add service</button>
+    </form>
+    <div class="msg" id="msg"></div>
+
+    <table>
+      <thead>
+        <tr><th>Host</th><th>Port</th><th>Status</th><th>Days left</th><th>Issues</th><th>Last checked</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

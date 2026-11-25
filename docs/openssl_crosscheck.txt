@@ -1,0 +1,14 @@
+openssl cross-check for example.com (run Thu Nov 26 01:47:08 PKT 2026)
+OpenSSL 3.6.4 25 Aug 2026 (Library: OpenSSL 3.6.4 25 Aug 2026)
+--- TLS 1.2 (control) ---
+New, TLSv1.2, Cipher is ECDHE-ECDSA-CHACHA20-POLY1305
+Protocol: TLSv1.2
+    Protocol  : TLSv1.2
+--- TLS 1.1 ---
+New, TLSv1.0, Cipher is ECDHE-RSA-AES128-SHA
+Protocol: TLSv1.1
+    Protocol  : TLSv1.1
+--- TLS 1.0 ---
+New, TLSv1.0, Cipher is ECDHE-RSA-AES128-SHA
+Protocol: TLSv1
+    Protocol  : TLSv1
