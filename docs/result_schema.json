@@ -21,7 +21,8 @@
     "negotiated_version": "TLSv1.3",
     "cipher": "TLS_AES_256_GCM_SHA384",
     "cipher_bits": 256,
-    "supported_versions": {"TLSv1.0": false, "TLSv1.1": false, "TLSv1.2": true, "TLSv1.3": true}
+    "supported_versions": {"TLSv1.0": false, "TLSv1.1": false, "TLSv1.2": true, "TLSv1.3": true},
+    "supported_versions_note": "true = accepted, false = rejected, null = could not be tested on the machine running the checker"
   },
   "verification": {"valid": true, "reason": "none | expired | self_signed | hostname_mismatch | untrusted_root | error"},
   "error": null

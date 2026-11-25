@@ -1,0 +1,166 @@
+[
+  {
+    "host": "healthy.example.com",
+    "port": 443,
+    "checked_at": "2026-11-24T18:00:00+00:00",
+    "reachable": true,
+    "status": "healthy",
+    "issues": [],
+    "recommendations": [],
+    "certificate": {
+      "subject": "healthy.example.com",
+      "issuer": "Test CA",
+      "not_before": "2026-11-14T18:00:00+00:00",
+      "not_after": "2027-02-12T18:00:00+00:00",
+      "days_remaining": 80,
+      "sans": [
+        "healthy.example.com"
+      ],
+      "key_type": "RSA",
+      "key_size": 2048,
+      "signature_algorithm": "sha256WithRSAEncryption"
+    },
+    "tls": {
+      "negotiated_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "cipher_bits": 256,
+      "supported_versions": {
+        "TLSv1.0": false,
+        "TLSv1.1": false,
+        "TLSv1.2": true,
+        "TLSv1.3": true
+      }
+    },
+    "verification": {
+      "valid": true,
+      "reason": "none"
+    },
+    "error": null
+  },
+  {
+    "host": "expiring.example.com",
+    "port": 443,
+    "checked_at": "2026-11-24T18:00:00+00:00",
+    "reachable": true,
+    "status": "warning",
+    "issues": [
+      "expiring_14"
+    ],
+    "recommendations": [
+      "Expires within 14 days. Schedule a renewal this week."
+    ],
+    "certificate": {
+      "subject": "expiring.example.com",
+      "issuer": "Test CA",
+      "not_before": "2026-09-07T18:00:00+00:00",
+      "not_after": "2026-12-06T18:00:00+00:00",
+      "days_remaining": 12,
+      "sans": [
+        "expiring.example.com"
+      ],
+      "key_type": "RSA",
+      "key_size": 2048,
+      "signature_algorithm": "sha256WithRSAEncryption"
+    },
+    "tls": {
+      "negotiated_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "cipher_bits": 256,
+      "supported_versions": {
+        "TLSv1.0": false,
+        "TLSv1.1": false,
+        "TLSv1.2": true,
+        "TLSv1.3": true
+      }
+    },
+    "verification": {
+      "valid": true,
+      "reason": "none"
+    },
+    "error": null
+  },
+  {
+    "host": "expired.example.com",
+    "port": 443,
+    "checked_at": "2026-11-24T18:00:00+00:00",
+    "reachable": true,
+    "status": "critical",
+    "issues": [
+      "expired"
+    ],
+    "recommendations": [
+      "The certificate has expired. Renew it immediately."
+    ],
+    "certificate": {
+      "subject": "expired.example.com",
+      "issuer": "Test CA",
+      "not_before": "2026-08-21T18:00:00+00:00",
+      "not_after": "2026-11-19T18:00:00+00:00",
+      "days_remaining": -5,
+      "sans": [
+        "expired.example.com"
+      ],
+      "key_type": "RSA",
+      "key_size": 2048,
+      "signature_algorithm": "sha256WithRSAEncryption"
+    },
+    "tls": {
+      "negotiated_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "cipher_bits": 256,
+      "supported_versions": {
+        "TLSv1.0": false,
+        "TLSv1.1": false,
+        "TLSv1.2": true,
+        "TLSv1.3": true
+      }
+    },
+    "verification": {
+      "valid": false,
+      "reason": "expired"
+    },
+    "error": null
+  },
+  {
+    "host": "selfsigned.example.com",
+    "port": 443,
+    "checked_at": "2026-11-24T18:00:00+00:00",
+    "reachable": true,
+    "status": "critical",
+    "issues": [
+      "self_signed"
+    ],
+    "recommendations": [
+      "Self-signed certificate. Browsers will not trust it. Use one from a trusted CA such as Let's Encrypt."
+    ],
+    "certificate": {
+      "subject": "selfsigned.example.com",
+      "issuer": "Test CA",
+      "not_before": "2027-03-14T18:00:00+00:00",
+      "not_after": "2027-06-12T18:00:00+00:00",
+      "days_remaining": 200,
+      "sans": [
+        "selfsigned.example.com"
+      ],
+      "key_type": "RSA",
+      "key_size": 2048,
+      "signature_algorithm": "sha256WithRSAEncryption"
+    },
+    "tls": {
+      "negotiated_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "cipher_bits": 256,
+      "supported_versions": {
+        "TLSv1.0": false,
+        "TLSv1.1": false,
+        "TLSv1.2": true,
+        "TLSv1.3": true
+      }
+    },
+    "verification": {
+      "valid": false,
+      "reason": "self_signed"
+    },
+    "error": null
+  }
+]

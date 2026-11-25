@@ -38,3 +38,8 @@ def test_weak_tls_and_cipher():
                      cipher="ECDHE-RSA-RC4-SHA"))
     assert "weak_tls" in r["issues"] and "weak_cipher" in r["issues"]
     assert r["status"] == "warning"
+
+
+def test_untestable_tls13_is_not_an_issue():
+    r = evaluate(raw(supported={"TLSv1.0": False, "TLSv1.1": False, "TLSv1.2": True, "TLSv1.3": None}))
+    assert r["issues"] == [] and r["status"] == "healthy"

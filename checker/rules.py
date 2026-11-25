@@ -54,7 +54,7 @@ def evaluate(raw):
     supported = tls.get("supported_versions") or {}
     if supported.get("TLSv1.0") or supported.get("TLSv1.1"):
         issues.append("weak_tls")
-    if supported and not supported.get("TLSv1.3"):
+    if supported.get("TLSv1.3") is False:  # None means "could not test", so no issue
         issues.append("no_tls13")
 
     # cipher
