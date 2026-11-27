@@ -1,0 +1,28 @@
+:root { --green:#2e9e5b; --yellow:#e0a800; --red:#d64545; --grey:#8a8f98; --bg:#f5f6f8; --card:#fff; --text:#1f2430; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+header { background:#1f2430; color:#fff; padding:16px 24px; }
+header h1 { margin:0; font-size:20px; }
+main { max-width:1000px; margin:24px auto; padding:0 16px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:20px; }
+.card { background:var(--card); border-radius:8px; padding:14px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.card .num { font-size:28px; font-weight:700; }
+.card.healthy { border-top:4px solid var(--green); } .card.warning { border-top:4px solid var(--yellow); }
+.card.critical { border-top:4px solid var(--red); } .card.error { border-top:4px solid var(--grey); }
+.card.total { border-top:4px solid #3b6fd4; }
+#alert-banner .alert { background:#fff3cd; border:1px solid #ffe08a; padding:10px 14px; border-radius:6px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+form#add-form { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+input { padding:8px 10px; border:1px solid #ccd; border-radius:6px; font-size:14px; }
+button { padding:8px 14px; border:0; border-radius:6px; background:#3b6fd4; color:#fff; cursor:pointer; font-size:14px; }
+button.danger { background:var(--red); } button.small { padding:4px 10px; font-size:13px; }
+button:disabled { opacity:.6; cursor:wait; }
+table { width:100%; border-collapse:collapse; background:var(--card); border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #eef; font-size:14px; }
+th { background:#eef1f6; }
+.badge { padding:3px 10px; border-radius:12px; color:#fff; font-size:12px; font-weight:600; text-transform:uppercase; }
+.badge.healthy { background:var(--green); } .badge.warning { background:var(--yellow); }
+.badge.critical { background:var(--red); } .badge.error, .badge.pending { background:var(--grey); }
+.msg { color:var(--red); margin:8px 0; min-height:20px; }
+a { color:#3b6fd4; } .panel { background:var(--card); border-radius:8px; padding:16px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+dl { display:grid; grid-template-columns:200px 1fr; gap:6px 12px; margin:0; } dt { font-weight:600; } dd { margin:0; word-break:break-all; }
+ul.recs li { margin-bottom:6px; }

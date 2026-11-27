@@ -1,0 +1,6 @@
+cryptography
+pytest
+fastapi
+uvicorn
+apscheduler<4
+httpx
