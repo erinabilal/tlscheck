@@ -3,30 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TLSCHECK Dashboard</title>
+  <title>TLSCHECK — TLS & Certificate Monitor</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><h1>TLSCHECK: TLS certificate monitor</h1></header>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-icon">TLS</div>
+        <div>
+          <h1>TLSCHECK</h1>
+          <span class="subtitle">Real-time TLS Protocol &amp; Certificate Auditor</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="secondary small" id="scan-all-btn">Scan All</button>
+        <button type="button" class="secondary small" id="theme-toggle" aria-label="Toggle theme">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
   <main>
     <div id="alert-banner"></div>
 
     <section class="cards" id="summary"></section>
 
-    <form id="add-form">
-      <input id="host" placeholder="example.com" required>
-      <input id="port" type="number" value="443" min="1" max="65535" style="width:90px">
-      <button type="submit" id="add-btn">Add service</button>
-    </form>
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <form id="add-form">
+          <input id="host" placeholder="Enter hostname (e.g. github.com)" required style="min-width:230px; flex:1;">
+          <input id="port" type="number" value="443" min="1" max="65535" style="width:92px" title="Port">
+          <button type="submit" id="add-btn">+ Add Service</button>
+        </form>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="search-input" placeholder="Search host or issue..." style="min-width:190px;">
+          <select id="sort-select" title="Sort hosts">
+            <option value="default">Sort: Added Order</option>
+            <option value="days_asc">Sort: Days Left (Urgent)</option>
+            <option value="host_asc">Sort: Hostname (A–Z)</option>
+          </select>
+        </div>
+      </div>
+      <div class="presets">
+        <span>Quick test presets:</span>
+        <button type="button" class="secondary small preset-btn" data-host="github.com">github.com</button>
+        <button type="button" class="secondary small preset-btn" data-host="expired.badssl.com">expired.badssl.com</button>
+        <button type="button" class="secondary small preset-btn" data-host="self-signed.badssl.com">self-signed.badssl.com</button>
+        <button type="button" class="secondary small preset-btn" data-host="tls-v1-2.badssl.com">tls-v1-2.badssl.com</button>
+      </div>
+    </section>
+
     <div class="msg" id="msg"></div>
 
-    <table>
-      <thead>
-        <tr><th>Host</th><th>Port</th><th>Status</th><th>Days left</th><th>Issues</th><th>Last checked</th><th></th></tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Host</th>
+            <th>Port</th>
+            <th>Status</th>
+            <th>Days Left</th>
+            <th>Detected Issues</th>
+            <th>Last Checked</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
   </main>
+
+  <div id="toast"></div>
   <script src="js/api.js"></script>
   <script src="js/dashboard.js"></script>
 </body>

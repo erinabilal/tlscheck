@@ -27,8 +27,34 @@ const api = {
   dismissAlert: (id) => request("POST", "/alerts/" + id + "/dismiss"),
 };
 
-// Escape text before putting it in innerHTML (hostnames come from users).
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+
+function showToast(text) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("tlscheck_theme") || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  const btn = document.getElementById("theme-toggle");
+  if (btn) {
+    btn.textContent = saved === "dark" ? "Light Mode" : "Dark Mode";
+    btn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("tlscheck_theme", next);
+      btn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      window.dispatchEvent(new Event("themechange"));
+    });
+  }
+}
+
+initTheme();
