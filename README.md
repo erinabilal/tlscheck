@@ -2,7 +2,7 @@
 
 TLSCheck is a web-based TLS and certificate monitoring project that checks whether HTTPS services are reachable, valid, and configured securely. It inspects certificate expiry, certificate identity and trust, TLS protocol support, cipher suites, RSA key size, and certificate signatures, then turns the findings into health statuses and actionable recommendations.
 
-This project was developed for the **Semester 3 Computer Networks course project**.
+This project was developed by Maidah Tariq and Erina Bilal for the semester 3 Computer Networks course project.
 
 ## Features
 
