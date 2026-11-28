@@ -228,21 +228,3 @@ The tests cover:
 - Certificate parsing and health-rule evaluation
 
 Tests use mock or sample certificate results where possible, so internet access is not required for routine test runs.
-
-## Development Documentation
-
-- [Code layout and Git workflow](TLSCHECK%20Code%20Layout%20and%20Git%20Workflow.pdf)
-- [Result JSON schema](docs/result_schema.json)
-- [Test summary](docs/test_results.md)
-- [OpenSSL cross-check notes](docs/openssl_crosscheck.txt)
-- [Pytest output](docs/pytest_output.txt)
-
-## Security and Scope
-
-TLSCheck is a monitoring and educational project. A failed check means that the TLS endpoint could not be reached or evaluated under the project’s rules; it does not imply that a service is completely insecure. Certificate behavior can differ by client, operating system, OpenSSL build, network interception, and DNS configuration.
-
-The project should not be the sole source of security decisions for production systems.
-
-## Team
-
-Developed by **Erina Bilal** for a Semester 3 Computer Networks course project.
