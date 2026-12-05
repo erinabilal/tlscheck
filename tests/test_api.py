@@ -85,3 +85,19 @@ def test_unknown_service_404(client):
 def test_frontend_served_and_api_wins(client):
     assert "TLSCHECK" in client.get("/").text
     assert client.get("/services").headers["content-type"].startswith("application/json")
+
+
+def test_health_get_and_head(client):
+    assert client.get("/health").json() == {"status": "ok"}
+    assert client.head("/health").status_code == 200
+
+
+def test_seed_services_only_when_env_set_and_db_empty(client, monkeypatch):
+    from backend.main import seed_services
+
+    assert seed_services() is False                      # env not set
+    monkeypatch.setenv("SEED_HOSTS", "healthy.example.com, expired.example.com:8443,")
+    assert seed_services() is True
+    hosts = {(s["host"], s["port"]) for s in client.get("/services").json()}
+    assert hosts == {("healthy.example.com", 443), ("expired.example.com", 8443)}
+    assert seed_services() is False                      # already has data

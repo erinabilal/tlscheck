@@ -11,6 +11,12 @@ from backend.scheduler import check_and_store
 router = APIRouter()
 
 
+@router.api_route("/health", methods=["GET", "HEAD"])
+def health():
+    """Tiny endpoint for uptime monitors. Does not touch the database."""
+    return {"status": "ok"}
+
+
 def _get_or_404(service_id):
     service = crud.get_service(service_id)
     if not service:
