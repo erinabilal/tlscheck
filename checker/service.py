@@ -34,6 +34,10 @@ def check_service(host, port=443):
         }
         result["reachable"] = True
         result.update(evaluate(result))
+        if (result["verification"] or {}).get("reason") == "error":
+            # Certificate details were read, but trust/hostname could not be confirmed.
+            result["status"] = "error"
+            result["error"] = "Certificate verification could not be completed"
     except Exception as e:  # noqa: BLE001  (contract: never raise)
         result["reachable"] = False
         result["status"] = "error"

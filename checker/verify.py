@@ -13,8 +13,8 @@ _CODES = {
 }
 
 
-def verify_cert(host, port=443, timeout=5):
-    """Return {"valid": bool, "reason": expired|self_signed|hostname_mismatch|untrusted_root|none|error}."""
+def _verify_once(host, port, timeout):
+    """Run one verifying handshake and map the result to our reason strings."""
     ctx = ssl.create_default_context()
     try:
         with socket.create_connection((host, port), timeout=timeout) as sock:
@@ -35,3 +35,15 @@ def verify_cert(host, port=443, timeout=5):
         return {"valid": False, "reason": reason}
     except (ssl.SSLError, OSError):
         return {"valid": False, "reason": "error"}
+
+
+def verify_cert(host, port=443, timeout=10):
+    """Return {"valid": bool, "reason": expired|self_signed|hostname_mismatch|untrusted_root|none|error}.
+
+    A timeout or other connection failure is retried once, so a single slow
+    handshake does not drop a real certificate problem.
+    """
+    result = _verify_once(host, port, timeout)
+    if result["reason"] == "error":
+        result = _verify_once(host, port, timeout)
+    return result

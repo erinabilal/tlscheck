@@ -38,11 +38,13 @@ def _try(host, port, name, timeout):
             with ctx.wrap_socket(sock, server_hostname=host) as ssock:
                 # Some OpenSSL builds ignore min/max, so confirm what was really negotiated
                 return ssock.version() == _REPORTED[name]
+    except TimeoutError:
+        return None  # slow handshake: do not treat this as "version rejected"
     except (ssl.SSLError, OSError):
         return False
 
 
-def check_tls_versions(host, port=443, timeout=5):
+def check_tls_versions(host, port=443, timeout=10):
     """Return e.g. {"TLSv1.0": False, "TLSv1.1": False, "TLSv1.2": True, "TLSv1.3": True}.
     A value of None means "could not be tested on this machine"."""
     return {name: _try(host, port, name, timeout) for name in _VERSIONS}

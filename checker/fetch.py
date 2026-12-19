@@ -3,7 +3,7 @@ import socket
 import ssl
 
 
-def fetch_cert(host, port=443, timeout=5):
+def fetch_cert(host, port=443, timeout=10):
     """Return {"der": bytes, "tls_version": str, "cipher": str, "cipher_bits": int}.
 
     Verification is off on purpose, so we can still read bad certificates
