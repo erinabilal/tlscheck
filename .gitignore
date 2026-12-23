@@ -221,3 +221,11 @@ __marimo__/
 *.pyc
 *.db
 .DS_Store
+
+# Local viva notes — never upload
+TLSCheck_Viva_Prep.pdf
+TLSCheck_Viva_Prep.html
+TLSCheck_Student1_Notes.pdf
+TLSCheck_Student2_Notes.pdf
+TLSCheck_Student1_Notes.html
+TLSCheck_Student2_Notes.html
